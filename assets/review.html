@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Review Helper</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f3f5f9;--card:white;--ink:#172c42;--mut:#64748b;--line:#dce4ed;--a:#006e68;--soft:#e4f5ef;--blue:#eef3ff;--warn:#fff1e4;margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}body.dark{--bg:#0b1824;--card:#142636;--ink:#ecf4ff;--mut:#aec1d5;--line:#354d64;--a:#62dec5;--soft:#153f40;--blue:#22395b;--warn:#47352b}
+header,.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:13px 2%;background:#112e40;color:white;gap:14px}header strong{letter-spacing:2px;font-size:12px;color:#73e1c4}header b{font-size:18px;margin-right:auto}header button{background:#254559;color:white;border:0}button,select,input{font:inherit;font-size:13px;border-radius:9px;padding:7px 11px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}button,summary,select{cursor:pointer}button:hover,button.on{color:var(--a);background:var(--soft);border-color:var(--a)}small,.mut{color:var(--mut);font-size:13px}h1,h2,h3,p{margin:5px 0 12px}h2{font-size:23px}h3{font-size:16px}main{display:grid;grid-template-columns:195px minmax(0,1fr);gap:14px;padding:14px;max-width:1800px;margin:auto}aside,article,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}aside{align-self:start;padding:13px}aside button,aside input,aside select{display:block;width:100%;text-align:left;margin:4px 0}aside button{border-color:transparent;font-weight:600;font-size:14px}hr{border:none;border-top:1px solid var(--line);margin:14px 0}progress{width:100%;accent-color:var(--a)}#view{min-width:0}.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,1fr);gap:14px}.split>article,.split>.panel{height:calc(100vh - 104px);overflow:auto}article{overflow-wrap:anywhere}article+article,details{margin-top:10px}summary{font-weight:600;padding:7px 0}details{border-top:1px solid var(--line)}.box,.rule,.warn{padding:12px 14px;border-radius:10px;background:var(--soft);margin:10px 0}.rule{background:var(--blue);font:600 18px/1.7 "Cambria Math",Georgia,system-ui;white-space:pre-line;overflow-wrap:anywhere}.warn{background:var(--warn)}.tag{color:var(--a);font-size:12px;letter-spacing:1px;font-weight:700}.map{background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/17px 17px,var(--bg);border-radius:13px;overflow:hidden;margin:10px 0;position:relative}.map svg{width:100%;display:block;touch-action:none}.map g{cursor:grab}.map g:hover rect{stroke-width:3}dialog{width:min(1100px,96vw);background:var(--card);color:var(--ink);border:0;border-radius:14px}dialog::backdrop{background:#071929c9}dialog img{display:block;width:100%;margin:10px auto;max-height:78vh;object-fit:contain}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair article{margin:0}.right{margin-left:auto}input[type=range]{width:100%;accent-color:var(--a)}.lab svg{width:100%;background:var(--bg);border-radius:10px}.lab label{display:block}#nav button span{color:var(--mut);margin-right:9px;font-weight:400}.link{font-size:13px;text-align:left;margin:3px}#notice{color:#ffce84}#paneltop{position:sticky;top:0;background:var(--card);padding:4px}
+@media(max-width:1080px){main{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap;gap:5px;align-items:center}aside hr,aside progress{display:none}#nav{display:flex;flex-wrap:wrap;width:100%}aside button,aside input,aside select{width:auto;margin:0}aside button{padding:5px} .split>article,.split>.panel{height:auto;max-height:86vh}}
+@media(max-width:760px){.split,.pair{display:block}.split>article,.split>.panel{max-height:none;margin-bottom:10px}main{padding:7px}header strong,#nav span{display:none}article,.panel{padding:12px}header b{font-size:15px}aside input{width:100%}.rule{font-size:16px}}
+@media print{header,aside,button,select,.panel{display:none}main,.split{display:block!important}article{height:auto!important;overflow:visible!important;break-inside:avoid}}
+#language{display:flex;border:1px solid #557783;border-radius:10px;padding:3px;gap:2px}#language button{font-weight:600;padding:4px 10px;border-radius:7px}#language button[aria-pressed=true]{background:#8fe8d0;color:#102f38}html:lang(en) #nav button{font-size:13px}html:lang(en) article{line-height:1.58}html:lang(en) .rule{font-weight:500} @media(max-width:760px){header{gap:5px}header b{min-width:100%}}
+</style>
+<header><strong>◈ REVIEW HELPER</strong><b id=title></b><div id=language role=group aria-label="语言 / Language"><button lang=zh onclick="language('zh')">中文 CHI</button><button lang=en onclick="language('en')">ENG</button></div><small id=notice></small><button onclick="theme()">◐ 明暗</button><button onclick="backup()">导出进度</button><button onclick="$('file').click()">导入</button><input hidden id=file type=file accept=".json"></header>
+<main><aside><div id=nav></div><hr><input id=query placeholder="搜索术语、符号或例题" aria-label="搜索"><select id=unit aria-label="讲次"></select><select id=filter aria-label="筛选"><option>全部状态</option><option>★ 星标</option><option>未掌握及待巩固</option><option>错题</option><option>重点</option><option>未复习</option></select><select id=kind aria-label="类别"></select><hr><div id=count></div><progress id=meter></progress><button onclick="reset()">清除筛选</button></aside><section id=view></section></main>
+<dialog id=dlg><div class=bar id=paneltop><button onclick="page(-1)">← 上页</button><select id=doc></select><select id=pn></select><button onclick="page(1)">下页 →</button><button class=right onclick="$('dlg').close()">关闭 ×</button></div><img id=slide alt="课件原页"></dialog>
+<script type=application/json id=data>/*DATA*/</script><script>
+const $=i=>document.getElementById(i),base=JSON.parse($('data').textContent)
+let en=false,D=base,N=D.nodes,E=D.edges
+const tr=(cn,eng)=>en?eng:cn
+const F=i=>N.find(n=>n[0]===i),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),uniq=a=>[...new Set(a)],opts=a=>a.map(x=>'<option>'+esc(x)+'</option>').join(''),key='rh.v1.'+D.key
+let S={},tab=0,id=N[0][0],mode=0,full=false,zoom=1,dx=0,dy=0,pos={},drag=null,quiz=0,choice=[],depth=1
+let labels,statusNames,types,colors,inks
+function initLabels(){labels=[tr('知识图谱',"Concept map"),tr('复习总览',"Dashboard"),tr('公式与定理',"Formula sheet"),tr('解题导航',"Problem solver"),tr('自测卡片',"Flashcards"),tr('逻辑关系',"Connections"),tr('反例与易错',"Common traps"),tr('概念对比',"Compare"),tr('考前速览',"Quick review"),tr('课件索引',"Slide index")],statusNames=[tr('未复习',"Unseen"),tr('未理解',"Unclear"),tr('待巩固',"Revisit"),tr('已掌握',"Mastered")],colors=['#94a3b8','#e65d57','#e8ad37','#14ad89'],types=[tr('前置',"Prerequisite"),tr('推出',"Implies"),tr('应用',"Application"),tr('等价',"Equivalent"),tr('易混',"Contrast"),tr('分类',"Subtype")],inks=['#4585d7','#009782','#dd8926','#9065d0','#dd6060','#8595ac']
+}
+try{S=JSON.parse(localStorage.getItem(key))||{}}catch{$('notice').textContent=tr('存储不可用，请导出进度',"Storage unavailable. Export progress.")}
+const state=i=>S['n:'+i]||{},button=(t,fn,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'">'+esc(t)+'</button>',jump=(i,t)=>button(t||F(i)[5],"openN('"+i+"')"),related=i=>E.filter(e=>e[0]===i||e[1]===i)
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{$('notice').textContent=tr('请导出进度',"Export progress to save it.")}}
+function theme(){S.dark=!S.dark;document.body.classList.toggle('dark',S.dark);save()}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({key,S})]));a.download='progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+$('file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(x.key!==key||!x.S||typeof x.S!=='object')throw Error();if(confirm(tr('用此进度替换当前记录？',"Replace current progress with this backup?"))){S={dark:!!x.S.dark};for(let n of N){let k='n:'+n[0],v=x.S[k];if(v)S[k]={m:[1,2,3].includes(v.m)?v.m:0,star:!!v.star,wrong:!!v.wrong}}save();location.reload()}}catch{alert(tr('请检查课程和进度文件',"Check the course and backup file."))}e.target.value=''}
+function mark(i,k,v){S['n:'+i]={...state(i),[k]:v};save();render()}
+document.body.classList.toggle('dark',!!S.dark);function language(code){
+const open=[...document.querySelectorAll('#view details')].map(x=>x.open)
+const sliders=[...document.querySelectorAll('#lab input')].map(x=>x.value)
+const scroll=['.panel','#detail'].map(k=>document.querySelector(k)?.scrollTop||0)
+const filters=['unit','kind','filter'].map(k=>$(k).selectedIndex)
+const top=scrollY
+en=code==='en'
+D=en?english:base;N=D.nodes;E=D.edges
+document.documentElement.lang=en?'en':'zh-CN'
+document.querySelectorAll('#language button').forEach(b=>b.setAttribute('aria-pressed',b.lang===code))
+initLabels()
+document.title=$('title').textContent=D.title
+for(let [el,cn,eng] of staticLabels)el.textContent=tr(cn,eng)
+for(let [el,attr,cn,eng] of attrs)el.setAttribute(attr,tr(cn,eng))
+$('unit').innerHTML=opts([tr('全部单元',"All units"),...uniq(N.map(n=>n[2]))]);$('kind').innerHTML=opts([tr('全部类别',"All categories"),...uniq(N.map(n=>n[14]))])
+filters.forEach((i,j)=>$(['unit','kind','filter'][j]).selectedIndex=Math.max(i,0))
+try{localStorage.setItem(key+'.language',code)}catch{}
+render()
+document.querySelectorAll('#view details').forEach((x,i)=>x.open=!!open[i])
+document.querySelectorAll('#lab input').forEach((x,i)=>{if(sliders[i]!=null){x.value=sliders[i];x.oninput()}})
+;['.panel','#detail'].forEach((k,i)=>{let el=document.querySelector(k);if(el)el.scrollTop=scroll[i]})
+window.scrollTo(0,top)
+}
+function subset(){return N.filter(n=>{let s=state(n[0]);return (!$('unit').selectedIndex||n[2]===$('unit').value)&&(!$('kind').selectedIndex||n[14]===$('kind').value)&&[true,s.star,s.m===1||s.m===2,s.wrong,n[15],!s.m][$('filter').selectedIndex]&&searchIndex.get(n[0]).includes($('query').value.trim().toLowerCase())})}
+function reset(show=true){$('query').value='';for(let k of ['unit','kind','filter'])$(k).selectedIndex=0;if(show)go(0)}
+function go(t){tab=t;full=false;choice=[];quiz=0;mode=0;home();render();scrollTo(0,0)}
+function home(){zoom=1;dx=dy=0;pos={}}
+for(let k of ['query','unit','filter','kind'])$(k).oninput=()=>{if(![0,2,4,6,8,9].includes(tab))tab=0;quiz=0;mode=0;full=false;id=subset()[0]?.[0]||id;home();render()}
+function openN(i,m=2){if(!subset().includes(F(i)))reset(false);id=i;tab=0;mode=m;full=false;home();render();if(innerWidth<761)$('detail').scrollIntoView()}
+function source(n){return esc(n[2])+' · '+esc(D.locator||tr('页',"p."))+' '+n[3]+'–'+n[4]+' '+(D.pages?.[base.nodes[N.indexOf(n)][2]]?button(tr('查看原页',"View slides"),'showPage('+N.indexOf(n)+')'):'')}
+function showPage(j){let n=N[j];$('doc').innerHTML=opts(Object.keys(D.pages));$('doc').value=base.nodes[j][2];setDoc(n[3]);$('dlg').showModal()}
+function setDoc(p){$('pn').innerHTML=opts(D.pages[$('doc').value].map((_,i)=>i+1));$('pn').value=p;page(0)}
+function page(k){let a=D.pages[$('doc').value],p=Math.min(a.length,Math.max(1,+$('pn').value+k));$('pn').value=p;$('slide').src='data:image/webp;base64,'+a[p-1]}
+$('doc').onchange=()=>setDoc(1);$('pn').onchange=()=>page(0);document.onkeydown=e=>{if($('dlg').open&&e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))page(e.key==='ArrowLeft'?-1:1)}
+function edge(e){return '<div class=link>'+jump(e[0])+' <b style="color:'+inks[e[2]]+'">'+['→','⇒','→','⇔','↔','→'][e[2]]+'</b> '+jump(e[1])+' <small>'+types[e[2]]+' · '+esc(e[3])+'</small></div>'}
+const fold=(t,x)=>'<details><summary>'+t+'</summary>'+x+'</details>'
+function card(n){let i=n[0],s=state(i)
+return '<article id=detail><div class=bar><small>'+source(n)+'</small>'+button(s.star?'★':'☆',"mark('"+i+"','star',"+!s.star+")")+button(full?tr('返回图谱',"Back to map"):tr('展开 ↗',"Expand ↗"),'full=!full;render()')+'</div><h2>'+esc(n[5])+'</h2><div class=tag>'+esc(n[6])+' · '+esc(n[14])+(n[15]?tr(' · 重点'," · Key topic"):'')+'</div><div class=rule>'+esc(n[7])+'</div><p>'+esc(n[8])+'</p>'+fold(tr('推导与依据',"Derivation"),esc(n[9]))+fold(tr('例题与解法',"Worked example"),esc(n[10]))+tr('<div class=warn><b>易错点　</b>',"<div class=warn><b>Watch out　</b>")+esc(n[11])+'</div>'+(n[16]?'<div class=lab id=lab></div>':'')+fold(tr('自测 · ',"Self-check · ")+esc(n[12]),esc(n[13]))+'<hr><div class=bar>'+statusNames.map((x,k)=>button(x,"mark('"+i+"','m',"+k+")",(s.m||0)===k)).join('')+tr('</div><h3>相关知识</h3>',"</div><h3>Related topics</h3>")+related(i).map(edge).join('')+'</article>'}
+
+function graph(A){
+let n=F(id),groups=uniq(A.map(x=>x[1])),near=new Set([id])
+for(let k=0;k<depth;k++){let old=[...near];old.forEach(i=>related(i).forEach(e=>{near.add(e[0]);near.add(e[1])}))}
+let B=mode===0?groups.map(g=>A.find(x=>x[1]===g)):mode===1?A.filter(x=>x[1]===n[1]):[n,...N.filter(x=>x!==n&&near.has(x[0]))]
+let groupId=i=>B.find(x=>x[1]===F(i)[1])?.[0],links=[],seen=new Set()
+for(let [i,j,t,l] of E){if(mode===0){i=groupId(i);j=groupId(j)}
+if(i&&j&&i!==j&&B.includes(F(i))&&B.includes(F(j))&&!seen.has(i+'-'+j)){links.push([i,j,t,l]);seen.add(i+'-'+j)}}
+let h=Math.max(255,Math.ceil(B.length/2)*103+28)
+B.forEach((x,j)=>{let row=Math.floor(j/2);pos[x[0]]??=[B.length%2&&j===B.length-1?250:(j%2^(row%2))?379:121,62+103*row]})
+$('canvas').innerHTML='<svg id=network viewBox="0 0 500 '+h+tr('" aria-label="知识图谱"><defs>',"\" aria-label=\"Concept map\"><defs>")+inks.map((c,i)=>'<marker id="ar'+i+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="'+c+'"/></marker>').join('')+'</defs><g id=world></g></svg>'
+let svg=$('network')
+function paint(){
+$('world').setAttribute('transform','translate('+dx+' '+dy+') scale('+zoom+')')
+$('world').innerHTML=links.map(([i,j,t,l])=>{let [a,b]=pos[i],[c,d]=pos[j],u=c-a,v=d-b,r=Math.min(0.49,99/(Math.abs(u)||.001),32/(Math.abs(v)||.001))
+let path='M'+(a+r*u)+' '+(b+r*v)+' L'+(c-r*u)+' '+(d-r*v)
+if(Math.abs(v)>115){let sign=Math.sign(v),side=a<250?1:-1,mid=250+((t%3)-1)*6
+path='M'+a+' '+(b+32*sign)+' L'+a+' '+(b+sign*45)+' L'+mid+' '+(b+sign*45)+' L'+mid+' '+(d-sign*45)+' L'+c+' '+(d-sign*45)+' L'+c+' '+(d-sign*32)
+if(Math.abs(u)<12){let outer=side>0?10:490;path='M'+(a-side*99)+' '+b+' L'+outer+' '+b+' L'+outer+' '+d+' L'+(c-side*99)+' '+d}}
+return '<path fill="none" d="'+path+'" stroke="'+inks[t]+'" stroke-width="2" '+([3,4].includes(t)?'stroke-dasharray="5 3" marker-start="url(#ar'+t+')"':'')+' marker-end="url(#ar'+t+')"><title>'+esc(l)+'</title></path>'}).join('')+B.map(x=>{let i=x[0],[a,b]=pos[i],sel=mode?i===id:x[1]===n[1],s=state(i),name=mode?x[5]:x[1],z=A.filter(y=>y[1]===x[1]),sub=mode?x[2]+' · '+statusNames[s.m||0]:uniq(z.map(y=>y[2])).join(' / ')+' · '+z.length+tr(' 个主题'," topics")
+return '<g tabindex="0" role="button" data-i="'+i+'" transform="translate('+a+' '+b+')"><rect x="-98" y="-31" width="196" height="62" rx="12" fill="var(--'+(sel?'soft':'card')+')" stroke="'+(sel?'var(--a)':'var(--line)')+'" stroke-width="2"/><circle cx="-82" cy="-8" r="5" fill="'+colors[mode?s.m||0:z.every(y=>state(y[0]).m===3)?3:0]+'"/><text text-anchor="middle" fill="var(--ink)" y="-4" font-size="'+Math.min(16,148/(name.length*(en ? .56 : 1)))+'" font-weight="650">'+esc(name)+(s.star&&mode?' ★':'')+'</text><text text-anchor="middle" fill="var(--mut)" y="17" font-size="12">'+esc(sub)+'</text></g>'}).join('')}
+paint()
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+svg.onpointerdown=e=>{let p=point(e);drag={p,i:e.target.closest('[data-i]')?.dataset.i,m:false};svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(!drag)return;let p=point(e),a=p.x-drag.p.x,b=p.y-drag.p.y;if(!drag.m&&Math.hypot(a,b)<4)return;drag.m=true;if(drag.i){pos[drag.i][0]+=a/zoom;pos[drag.i][1]+=b/zoom}else{dx+=a;dy+=b}drag.p=p;paint()}
+function pick(i){if(!mode){openN(i,1);if(innerWidth<761)$('canvas').scrollIntoView()}else openN(i,mode)}
+svg.onpointerup=()=>{let d=drag;drag=null;if(d?.i&&!d.m)pick(d.i)};svg.onpointercancel=()=>drag=null
+svg.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.i)pick(e.target.dataset.i)}
+window.scaleByFactor=(k,x=250,y=h/2)=>{let z=Math.max(.45,Math.min(3,zoom*k));dx=x-(x-dx)*z/zoom;dy=y-(y-dy)*z/zoom;zoom=z;paint()}
+svg.onwheel=e=>{if(e.ctrlKey||e.altKey){e.preventDefault();let p=point(e);scaleByFactor(e.deltaY<0?1.15:.87,p.x,p.y)}}
+}
+function route(x){if(typeof x==='string')return tr('<h3>建议复习</h3>',"<h3>Suggested topic</h3>")+jump(x)+'<div class=rule>'+esc(F(x)[7])+'</div>'+esc(F(x)[8])+fold(tr('看解法',"View solution"),esc(F(x)[10]))
+return '<h2>'+esc(x[0])+'</h2>'+button(tr('是',"Yes"),'choice.push(1);render()')+' '+button(tr('否',"No"),'choice.push(2);render()')}
+function render(){
+let A=subset(),done=N.filter(n=>state(n[0]).m===3).length,v=$('view')
+$('nav').innerHTML=labels.map((t,k)=>'<button class="'+(k===tab?'on':'')+'" onclick="go('+k+')"><span>'+String(k+1).padStart(2,'0')+'</span>'+t+'</button>').join('')
+$('meter').max=N.length;$('meter').value=done;$('count').innerHTML=tr('<b>掌握 ',"<b>Mastered ")+done+' / '+N.length+tr('</b><br><small>筛选结果 ',"</b><br><small>Showing ")+A.length+tr(' 个主题</small>'," topics</small>")
+if(![0,2,4,5,6,8,9].includes(tab))A=N;if(!A.length){v.innerHTML=tr('<article>当前筛选没有匹配项。',"<article>No matching topics. ")+button(tr('显示全部',"Show all"),'reset()')+'</article>';return}
+if(!A.includes(F(id)))id=A[0][0]
+let n=F(id),out='',title='<h2>'+labels[tab]+'</h2>',list=(B,fn)=>B.map(x=>'<article>'+fn(x)+'</article>').join('')
+if(tab===0){
+v.innerHTML=full?card(n):'<div class=split><div class=panel><div class=bar>'+[tr('概览',"Overview"),tr('组内详图',"Group"),tr('局部聚焦',"Focus")].map((t,k)=>button(t,'mode='+k+';home();render()',mode===k)).join('')+(mode===2?button(depth+tr(' 层'," hops"),'depth=3-depth;home();render()'):'')+'</div><h3 style="margin-top:14px">'+esc(mode===0?D.title:mode===1?n[1]:n[5])+'</h3><small>'+esc(mode===0?D.note||tr('点击分组展开主题',"Choose a group to explore."):mode===1?tr('点击节点阅读详情，切换局部聚焦查看跨组关联',"Select a topic to read it. Focus shows links across groups."):tr('含筛选范围外的直接关联，点击可继续探索',"Linked topics can fall outside your filters. Select one to explore."))+'</small><div id=canvas class=map></div><div class=bar>'+button('−','scaleByFactor(.8)')+button('+','scaleByFactor(1.25)')+button(tr('复位',"Reset"),'home();render()')+tr('<small>拖动节点或画布 · Alt + 滚轮</small></div><div class=bar>',"<small>Drag nodes or canvas · Alt + scroll to zoom</small></div><div class=bar>")+types.map((t,k)=>'<small style="color:'+inks[k]+'">● '+t+'</small>').join('')+'</div><hr><div class=bar>'+A.filter(x=>mode!==1||x[1]===n[1]).map(x=>jump(x[0],x[5])).join('')+'</div></div>'+card(n)+'</div>'
+if(!full)graph(A);if(n[16])lab(n[16]);return}
+if(tab===1)out='<article><h2>'+esc(D.title)+'</h2>'+esc(D.note||'')+tr('<div class=box>知识图谱 → 阅读推导 → 解题导航 → 自测 → 考前速览</div>重点是复习建议。自测题为配套练习。掌握程度可在详情中修改。',"<div class=box>Map → Derivations → Problem solver → Flashcards → Quick review</div>Key topics are suggestions. Use the practice cards to test recall and update mastery in the topic view.")+statusNames.map((t,k)=>'<p><b style="color:'+colors[k]+'">●</b> '+t+'　'+N.filter(x=>(state(x[0]).m||0)===k).length+'</p>').join('')+'</article>'
+if(tab===2||tab===8){let B=tab===2?A:A.filter(x=>{let s=state(x[0]);return s.star||s.wrong||s.m!==3||x[15]}).sort((a,b)=>score(b)-score(a))
+out=list(B,x=>jump(x[0])+' '+source(x)+'<div class=rule>'+esc(x[7])+'</div>'+esc(tab===2?x[8]:x[11])+fold(tr('推导',"Derivation"),esc(x[9])))}
+if(tab===3){let r=D.routes||[];if(!choice.length)out=r.map((x,k)=>'<article>'+button(x[0],'choice=['+k+'];render()')+'</article>').join('');else{let x=r[choice[0]],trace='';for(let k of choice.slice(1)){trace+=esc(x[0])+(k===1?tr(' 是'," Yes"):tr(' 否'," No"))+' → ';x=x[k]}out='<article><small>'+trace+'</small>'+route(x)+'<hr>'+button(tr('返回上一步',"Back"),'choice.pop();render()')+' '+button(tr('重新选择',"Start over"),'go(3)')+'</article>'}}
+if(tab===4){quiz%=A.length;let x=A[quiz],i=x[0];out='<article><div class=tag>'+ (quiz+1)+' / '+A.length+' · '+esc(x[2])+(state(i).wrong?tr(' · 错题'," · Missed"):'')+'</div><h2>'+esc(x[12])+'</h2>'+fold(tr('揭晓答案',"Reveal answer"), '<div class=box>'+esc(x[13])+'</div>'+button(tr('还不会',"Try again"),'grade(false)')+' '+button(tr('答对了',"Got it"),'grade(true)')+' '+jump(i,tr('回看知识点',"Review topic")))+'<hr>'+button(tr('上一张',"Previous"),'quiz=(quiz+'+(A.length-1)+')%'+A.length+';render()')+' '+button(tr('下一张',"Next"),'quiz++;render()')+' '+button(tr('随机',"Shuffle"),'quiz=Math.floor(Math.random()*'+A.length+');render()')+'</article>'}
+if(tab===5)out='<article>'+E.filter(e=>A.includes(F(e[0]))||A.includes(F(e[1]))).sort((a,b)=>a[2]-b[2]).map(edge).join('')+'</article>'
+if(tab===6)out=list(A,x=>jump(x[0])+'<div class=warn>'+esc(x[11])+'</div>'+fold(tr('例题与解释',"Example and explanation"),esc(x[10])))
+if(tab===7)out=(D.pairs||[]).map(([t,i,j])=>'<h3>'+esc(t)+'</h3><div class=pair>'+list([F(i),F(j)],x=>jump(x[0])+'<div class=rule>'+esc(x[7])+'</div>'+esc(x[8])+'<div class=warn>'+esc(x[11])+'</div>')+'</div>').join('')
+if(tab===9)out=uniq(A.map(x=>x[2])).map(u=>'<article><h3>'+esc(u)+'</h3>'+A.filter(x=>x[2]===u).map(x=>'<p>'+jump(x[0])+' '+source(x)+'</p>').join('')+'</article>').join('')
+v.innerHTML=title+(out||tr('<article>没有对应条目。</article>',"<article>No entries here.</article>"))}
+function score(x){let s=state(x[0]);return (s.wrong?16:0)+(s.star?8:0)+(s.m===1?4:s.m===2?2:0)+Number(x[15])}
+function grade(ok){let a=subset(),i=a[quiz][0];S['n:'+i]={...state(i),wrong:!ok,m:ok?3:1};save();if(subset().length===a.length)quiz++;render()}
+
+function lab(t){
+let cfg={gd:[tr('步长 α',"Step size α"),0,2.5,.1,1.4],newton:[tr('初值 x₀',"Initial value x₀"),-1.2,1.2,.05,.9],convex:[tr('权重 θ',"Weight θ"),0,1,.05,.4],strong:[tr('下界 μ',"Lower bound μ"),0,2,.1,.5],smooth:[tr('上界 L',"Upper bound L"),0,2,.1,1.3],cone:[tr('边界角度',"Boundary angle"),0,360,5,45],kkt:[tr('乘子 λ',"Multiplier λ"),0,2,.1,.6],hessian:[tr('第二特征值 λ',"Second eigenvalue λ"),-2,2,.1,-1]}[t]
+let extras=t==='convex'?[[tr('左端点',"Left endpoint"),-2,-.2,.1,-1.5],[tr('右端点',"Right endpoint"),.2,2,.1,1]]:t==='smooth'?[[tr('步长 α',"Step size α"),0,2.5,.1,1]]:[]
+$('lab').innerHTML=tr('<b>互动实验 · 补充</b><div id=plot></div>',"<b>Interactive example · Extra</b><div id=plot></div>")+[cfg,...extras].map(([name,a,b,s,v],i)=>'<label>'+name+' <output></output><input type=range min="'+a+'" max="'+b+'" value="'+v+'" step="'+s+'"></label>').join('')
+let inputs=[...$('lab').querySelectorAll('input')]
+function draw(){
+let [v,a,b]=inputs.map(x=>{x.previousElementSibling.value=x.value;return +x.value}),p='',msg='',blue='#4987df',green='#05a78b',red='#e47442'
+function line(x,y,u,w,c,k=2){p+='<line x1="'+(170+x*63)+'" y1="'+(120-y*47)+'" x2="'+(170+u*63)+'" y2="'+(120-w*47)+'" stroke="'+c+'" stroke-width="'+k+'"/>'}
+function dot(x,y,c){p+='<circle cx="'+(170+x*63)+'" cy="'+(120-y*47)+'" r="4" fill="'+c+'"/>'}
+function curve(f,c){for(let j=-54;j<54;j++)line(j/20,f(j/20),(j+1)/20,f((j+1)/20),c)}
+line(-3,0,3,0,'#abb8c7',1);line(0,-3,0,3,'#abb8c7',1)
+let f=x=>x*x/2
+if(t==='gd'||t==='newton'){let x=t==='gd'?1:v;msg=t==='gd'?'f=x²/2，xₖ₊₁=(1−α)xₖ':'f=√(1+x²)，xₖ₊₁=−xₖ³';msg+=tr('。依次为 ',". Iterates: ")+x;for(let i=0;i<10;i++){let y=t==='gd'?(1-v)*x:-(x**3);line(-2.4+i*.48,x,-1.92+i*.48,y,blue);dot(-2.4+i*.48,x,green);if(i<4)msg+=' → '+y.toFixed(3);if(Math.abs(y)>3){msg+=tr('（超出图示范围）'," (outside plot)");break}x=y}}
+if(t==='convex'){curve(f,blue);line(a,f(a),b,f(b),red);let x=a*(1-v)+v*b,y=f(a)*(1-v)+v*f(b);line(x,y,x,f(x),green,4);dot(x,y,red);dot(x,f(x),blue);msg=tr('蓝线 x²/2，橙色弦。弦高减函数值 = ',"Blue curve x²/2 and orange chord. Chord height minus function value = ")+(y-f(x)).toFixed(3)}
+if(t==='smooth'||t==='strong'){let q=x=>x-.5+v*f(x-1);curve(q,red);curve(f,blue);dot(1,.5,green);msg=tr('蓝线 x²/2，橙线为 x=1 处的二次模型。',"Blue curve x²/2 and orange quadratic model at x=1. ")+(t==='smooth'?(v>=1?tr('上界成立',"Valid upper bound"):tr('L 太小，上界失效',"L is too small for an upper bound"))+tr('。一步后 f = ',". After one step, f = ")+f(1-a).toFixed(3)+tr('，模型值 ',", model = ")+q(1-a).toFixed(3):(v<=1?(v?tr('强凸下界成立',"Valid strong convexity bound"):tr('仅切线下界',"Tangent bound only")):tr('μ 过大，下界失效',"μ is too large for a lower bound")))}
+if(t==='cone'){p+='<circle cx="170" cy="120" r="70" fill="#10b99924" stroke="'+blue+'"/>';let x=Math.cos(v*Math.PI/180),y=Math.sin(v*Math.PI/180);p+='<g transform="rotate('+(-v)+' 170 120)"><path d="M240 0V240H-100V0Z" fill="#4987df20"/><path d="M240 0V240" stroke="'+green+'" stroke-width="2"/></g>';line(70*x/63,70*y/47,2.4*x,2.4*y,red,3);dot(70*x/63,70*y/47,red);msg=tr('圆盘边界点的切锥平移到该点后是蓝色半平面。橙线朝外，绿色切线属于切锥。',"At the marked point on the disk, the blue half-plane represents the tangent cone. Orange points outward. The green tangent belongs to the cone.")}
+if(t==='kkt'){curve(x=>x*x,blue);line(0,0,0,-1,red,6);line(.07,0,.07,-v,green,4);msg=tr('min y，x²−y≤0。在原点橙色 −∇f 与绿色 λ∇g 的差长 ',"Minimize y subject to x²−y≤0. At the origin the distance between orange −∇f and green λ∇g is ")+Math.abs(1-v).toFixed(1)+tr('，λ=1 时重合。',". They agree at λ=1.")}
+if(t==='hessian'){curve(f,blue);curve(x=>v*f(x),red);msg=tr('H=diag(1,λ)，蓝、橙为两条轴截面。',"H=diag(1,λ). Blue and orange show the two coordinate slices. ")+(v<0?tr('不定，鞍点',"Indefinite, saddle point"):v>0?tr('正定，严格极小',"Positive definite, strict local minimum"):tr('此二次模型有平谷，原函数需另判',"The quadratic model has a flat valley. Check the original function separately."))}
+$('plot').innerHTML='<svg viewBox="0 0 340 240">'+p+'</svg>'+msg}
+inputs.forEach(x=>x.oninput=draw);draw()}
+const english={...base,...base.en,pages:base.pages}
+const searchIndex=new Map(base.nodes.map((n,i)=>[n[0],n.concat(english.nodes[i]).join(' ').toLowerCase()]))
+const staticLabels=[...document.querySelectorAll('header>button,aside option,aside>button,dialog button')].map((el,i)=>[el,el.textContent,['◐ Theme','Export progress','Import','All statuses','★ Saved','Unclear or revisit','Missed','Key topics','Unseen','Clear filters','← Previous','Next →','Close ×'][i]])
+const attrs=[['query','placeholder','Search in 中文 / English'],['query','aria-label','Search'],['unit','aria-label','Unit'],['kind','aria-label','Category'],['filter','aria-label','Filter'],['slide','alt','Original slide']].map(([id,a,t])=>[$(id),a,$(id).getAttribute(a),t])
+let initial='zh'
+try{if(localStorage.getItem(key+'.language')==='en')initial='en'}catch{}
+language(initial)
+</script></html>

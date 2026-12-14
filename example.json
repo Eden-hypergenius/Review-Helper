@@ -1,0 +1,133 @@
+{
+ "title": "英语语法 · 示例",
+ "key": "grammar-demo",
+ "note": "自编示范，无需课件",
+ "nodes": [
+  [
+   "past",
+   "时间",
+   "示例",
+   1,
+   1,
+   "一般过去时",
+   "Simple past",
+   "finished time → past form",
+   "在已结束的时段叙述事件。",
+   "先定位 yesterday，再使用动词过去式。",
+   "I lost my keys yesterday. 时间已结束，lose 变 lost。",
+   "不用 have lost 搭配明确的 yesterday。",
+   "写出 go 的过去式并造句。",
+   "went。I went home yesterday.",
+   "用法",
+   1,
+   ""
+  ],
+  [
+   "perfect",
+   "时间",
+   "示例",
+   1,
+   1,
+   "现在完成时",
+   "Present perfect",
+   "have / has + past participle",
+   "强调过去事件和现在的关系。",
+   "主语 I 选择 have，lose 的过去分词为 lost。",
+   "I have lost my keys. 现在还找不到钥匙。",
+   "不能把过去分词一律写成过去式。",
+   "填空 She ___ gone home.",
+   "has。第三人称单数用 has。",
+   "用法",
+   0,
+   ""
+  ]
+ ],
+ "edges": [
+  [
+   "past",
+   "perfect",
+   4,
+   "已结束的时段与当前关联"
+  ]
+ ],
+ "routes": [
+  [
+   "明确强调昨天发生的动作？",
+   "past",
+   "perfect"
+  ]
+ ],
+ "pairs": [
+  [
+   "时态对照",
+   "past",
+   "perfect"
+  ]
+ ],
+ "en": {
+  "title": "Grammar · Demo",
+  "note": "Original examples. No slides required.",
+  "nodes": [
+   [
+    "past",
+    "Time",
+    "Example",
+    1,
+    1,
+    "Simple past",
+    "Simple past",
+    "finished time → past form",
+    "Describe an event in a finished period.",
+    "Yesterday calls for the past tense.",
+    "I lost my keys yesterday. Lose becomes lost.",
+    "Avoid have lost with yesterday.",
+    "Use the past of go in a sentence.",
+    "Went. I went home yesterday.",
+    "Usage",
+    1,
+    ""
+   ],
+   [
+    "perfect",
+    "Time",
+    "Example",
+    1,
+    1,
+    "Present perfect",
+    "Present perfect",
+    "have / has + past participle",
+    "Connect the past to the present.",
+    "Use have with I and lost as the past participle.",
+    "I have lost my keys. They are still missing.",
+    "The participle may differ from the simple past.",
+    "Fill in: She ___ gone home.",
+    "Use has with third-person singular she.",
+    "Usage",
+    0,
+    ""
+   ]
+  ],
+  "edges": [
+   [
+    "past",
+    "perfect",
+    4,
+    "Finished time vs present relevance"
+   ]
+  ],
+  "routes": [
+   [
+    "Is the emphasis on an action yesterday?",
+    "past",
+    "perfect"
+   ]
+  ],
+  "pairs": [
+   [
+    "Tenses",
+    "past",
+    "perfect"
+   ]
+  ]
+ }
+}

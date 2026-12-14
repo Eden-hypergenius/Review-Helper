@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Helper"
+  short_description: "Build an offline study map from course materials"
+  default_prompt: "Use $review-helper to turn my course files into an interactive exam review."
